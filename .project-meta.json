@@ -1,0 +1,15 @@
+{
+  "name": "Flappy Birds at Night",
+  "description": "A nighttime version of the classic Flappy Bird game",
+  "type": "game",
+  "createdAt": "2025-08-20T14:26:25.116Z",
+  "path": "/Users/jasongeorge/Desktop/jasondgeorge/noob-vibe-projects/projects/flappy-birds-at-night",
+  "files": [
+    "index.html",
+    "style.css",
+    "script.js",
+    "README.md",
+    "game.js",
+    "assets/sprites/.gitkeep"
+  ]
+}

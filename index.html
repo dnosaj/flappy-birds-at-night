@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Birds at Night</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>🌙 Flappy Birds at Night</h1>
+            <div class="game-stats">
+                <div class="stat">Score: <span id="score">0</span></div>
+                <div class="stat">Best: <span id="bestScore">0</span></div>
+            </div>
+        </header>
+        
+        <main class="game-main">
+            <canvas id="gameCanvas" width="600" height="600"></canvas>
+            
+            <div class="game-overlay" id="gameOverlay">
+                <div class="game-title">
+                    <h2>🌙 Flappy Birds at Night</h2>
+                    <p>Click or press SPACE to fly!</p>
+                    <button id="startBtn" class="btn btn--primary">Start Game</button>
+                </div>
+            </div>
+            
+            <div class="game-over" id="gameOver" style="display: none;">
+                <div class="game-over-content">
+                    <h2>Game Over!</h2>
+                    <p>Score: <span id="finalScore">0</span></p>
+                    <p>Best: <span id="finalBest">0</span></p>
+                    <button id="restartBtn" class="btn btn--primary">Play Again</button>
+                </div>
+            </div>
+        </main>
+        
+        <footer class="game-footer">
+            <p>🌟 Click anywhere or press SPACE to flap • Avoid the pipes!</p>
+            <p>🛡️ Shield • ⏱️ Slow Motion • ⭐ Double Score</p>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

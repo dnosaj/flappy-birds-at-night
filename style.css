@@ -1,0 +1,287 @@
+/* 🌙 Flappy Birds at Night - Dark Theme Styles */
+
+:root {
+  /* Night Sky Colors */
+  --night-sky: linear-gradient(180deg, #0f0620 0%, #1a1838 50%, #2d2d5f 100%);
+  --dark-blue: #0f0620;
+  --midnight-blue: #1a1838;
+  --deep-purple: #2d2d5f;
+  
+  /* UI Colors */
+  --neon-blue: #00d4ff;
+  --neon-purple: #a855f7;
+  --star-yellow: #ffd700;
+  --moon-white: #f8fafc;
+  --pipe-dark: #1e293b;
+  --pipe-light: #334155;
+  
+  /* Text Colors */
+  --text-light: #f8fafc;
+  --text-glow: #00d4ff;
+  
+  /* Font */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  line-height: 1.6;
+  color: var(--text-light);
+  background: var(--night-sky);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Game Container */
+.game-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--night-sky);
+  position: relative;
+}
+
+/* Animated Stars Background */
+.game-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(2px 2px at 20% 30%, var(--star-yellow), transparent),
+    radial-gradient(2px 2px at 40% 70%, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(1px 1px at 90% 40%, var(--star-yellow), transparent),
+    radial-gradient(1px 1px at 50% 50%, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(2px 2px at 80% 10%, var(--star-yellow), transparent);
+  background-repeat: repeat;
+  background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px, 200px 200px;
+  animation: twinkle 4s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes twinkle {
+  from { opacity: 0.8; }
+  to { opacity: 1; }
+}
+
+/* Header */
+.game-header {
+  background: rgba(15, 6, 32, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+}
+
+.game-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-shadow: 0 0 20px var(--neon-blue);
+  color: var(--text-glow);
+}
+
+.game-stats {
+  display: flex;
+  gap: 2rem;
+}
+
+.stat {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--moon-white);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Main Game Area */
+.game-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 5;
+}
+
+#gameCanvas {
+  border: 3px solid var(--neon-blue);
+  border-radius: 10px;
+  box-shadow: 
+    0 0 30px rgba(0, 212, 255, 0.5),
+    inset 0 0 20px rgba(26, 24, 56, 0.8);
+  background: linear-gradient(180deg, var(--dark-blue) 0%, var(--midnight-blue) 100%);
+}
+
+/* Game Overlay */
+.game-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 6, 32, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.game-title {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(26, 24, 56, 0.8);
+  border-radius: 20px;
+  border: 2px solid var(--neon-purple);
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.game-title h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-glow);
+  text-shadow: 0 0 30px var(--neon-blue);
+}
+
+.game-title p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  color: var(--moon-white);
+}
+
+/* Game Over Screen */
+.game-over {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 6, 32, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 25;
+}
+
+.game-over-content {
+  text-align: center;
+  padding: 2rem;
+  background: rgba(26, 24, 56, 0.9);
+  border-radius: 20px;
+  border: 2px solid var(--neon-blue);
+  box-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+  backdrop-filter: blur(15px);
+}
+
+.game-over-content h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #ff6b6b;
+  text-shadow: 0 0 20px #ff6b6b;
+}
+
+.game-over-content p {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  color: var(--moon-white);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--primary {
+  background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+  color: var(--text-light);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.btn--primary:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.8);
+}
+
+.btn--primary:active {
+  transform: translateY(-1px) scale(1.02);
+}
+
+/* Footer */
+.game-footer {
+  background: rgba(15, 6, 32, 0.9);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(0, 212, 255, 0.3);
+  text-align: center;
+  padding: 1rem;
+  font-size: 1rem;
+  color: var(--moon-white);
+  position: relative;
+  z-index: 10;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .game-header {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .game-header h1 {
+    font-size: 1.5rem;
+  }
+  
+  .game-stats {
+    gap: 1rem;
+  }
+  
+  #gameCanvas {
+    width: 95vw;
+    max-width: 550px;
+    height: auto;
+  }
+  
+  .game-title h2 {
+    font-size: 2rem;
+  }
+  
+  .btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+  }
+}
+
+/* Additional Game Elements */
+.bird-glow {
+  filter: drop-shadow(0 0 10px var(--star-yellow));
+}
+
+.pipe-glow {
+  filter: drop-shadow(0 0 5px var(--pipe-dark));
+}
